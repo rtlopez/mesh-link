@@ -1,0 +1,20 @@
+{
+  "name": "mesh-core-fwd-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap": "npm install",
+    "build": "npm run build --workspaces",
+    "start:backend": "npm --workspace packages/backend run start",
+    "start:backend:dev": "npm --workspace packages/backend run dev",
+    "start:frontend": "npm --workspace packages/frontend run dev",
+    "start:agent": "npm --workspace packages/agent run start",
+    "start:agent:dev": "npm --workspace packages/agent run dev",
+    "start:all": "concurrently \"npm run start:backend\" \"npm run start:frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
