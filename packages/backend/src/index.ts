@@ -35,6 +35,7 @@ app.get('/sse', (req, res) => {
 app.post('/notify', (req, res) => {
   const payload = req.body
   const data = JSON.stringify(payload)
+  console.log("/notify", payload)
   // Broadcast to SSE clients
   clients.forEach((c) => {
     try {
